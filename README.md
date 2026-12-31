@@ -1,4 +1,4 @@
-# BukkitRust v1.0
+# BukkitRust
 
 A chunk generation acceleration engine for **Paper 26.3** powered by **Java 25 Foreign Function & Memory (FFM)** and a **Rust native library (`libbukkitrust.so`)**, preserving **1:1 Vanilla 26.3 parity (`0 ULP` bit-exact)**.
 
