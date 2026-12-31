@@ -1,0 +1,34 @@
+{
+  "dimension": "minecraft:the_end",
+  "seed": 123456789,
+  "noises": {
+    "minecraft:end_density": { "firstOctave": -6, "amplitudes": [1.0, 1.0, 0.5] },
+    "minecraft:erosion": { "firstOctave": -8, "amplitudes": [1.0, 0.5] }
+  },
+  "density_functions": {
+    "end/eros": { "type": "minecraft:noise", "noise": "minecraft:erosion", "xz_scale": 0.25, "y_scale": 0.0 }
+  },
+  "noise_settings": {
+    "min_y": 0,
+    "height": 256,
+    "sea_level": 0,
+    "lava_level": -64,
+    "size_horizontal": 1,
+    "size_vertical": 2,
+    "enable_caves": false,
+    "noise_router": {
+      "continents": "end/eros",
+      "erosion": "end/eros",
+      "ridges": 0.0,
+      "depth": 0.0,
+      "temperature": 0.0,
+      "vegetation": 0.0,
+      "final_density": {
+        "type": "minecraft:noise",
+        "noise": "minecraft:end_density",
+        "xz_scale": 0.75,
+        "y_scale": 0.9
+      }
+    }
+  }
+}

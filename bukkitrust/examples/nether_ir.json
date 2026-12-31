@@ -1,0 +1,42 @@
+{
+  "dimension": "minecraft:the_nether",
+  "seed": 123456789,
+  "noises": {
+    "minecraft:nether_density": { "firstOctave": -7, "amplitudes": [1.0, 1.5, 1.0, 0.5] },
+    "minecraft:temperature": { "firstOctave": -8, "amplitudes": [1.0, 1.0, 0.0] },
+    "minecraft:vegetation": { "firstOctave": -8, "amplitudes": [1.0, 1.0, 0.0] },
+    "minecraft:erosion": { "firstOctave": -7, "amplitudes": [1.0, 0.5] }
+  },
+  "density_functions": {
+    "nether/temp": { "type": "minecraft:noise", "noise": "minecraft:temperature", "xz_scale": 0.25, "y_scale": 0.0 },
+    "nether/veg": { "type": "minecraft:noise", "noise": "minecraft:vegetation", "xz_scale": 0.25, "y_scale": 0.0 },
+    "nether/eros": { "type": "minecraft:noise", "noise": "minecraft:erosion", "xz_scale": 0.25, "y_scale": 0.0 }
+  },
+  "noise_settings": {
+    "min_y": 0,
+    "height": 128,
+    "sea_level": 31,
+    "lava_level": 31,
+    "size_horizontal": 1,
+    "size_vertical": 2,
+    "enable_caves": false,
+    "noise_router": {
+      "continents": "nether/eros",
+      "erosion": "nether/eros",
+      "ridges": "nether/veg",
+      "depth": 0.0,
+      "temperature": "nether/temp",
+      "vegetation": "nether/veg",
+      "final_density": {
+        "type": "minecraft:add",
+        "argument1": -0.05,
+        "argument2": {
+          "type": "minecraft:noise",
+          "noise": "minecraft:nether_density",
+          "xz_scale": 0.9,
+          "y_scale": 1.1
+        }
+      }
+    }
+  }
+}
