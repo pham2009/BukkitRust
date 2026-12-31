@@ -1,7 +1,0 @@
-# BukkitRust configuration
-native-lib: libbukkitrust.so
-worldgen-ir: worldgen_ir.json
-# 0 = auto (max(2, availableProcessors - 1))
-threads: 0
-enable-decorations: true
-enable-structures: true
