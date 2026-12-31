@@ -1,0 +1,14 @@
+[package]
+name = "bukkitrust"
+version = "1.0.0"
+edition = "2024"
+description = "Zero-dependency Rust chunk generation engine with C ABI for Paper (Java 25 FFM) and datapack Worldgen IR support."
+license = "MIT"
+
+[lib]
+name = "bukkitrust"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "chunkgen-bench"
+path = "src/bin/bench.rs"

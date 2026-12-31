@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Premain-Class: dev.bukkitrust.agent.BukkitRustAgent
+Boot-Class-Path: bukkitrust-agent.jar
+Can-Retransform-Classes: false

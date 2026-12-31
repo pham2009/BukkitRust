@@ -1,0 +1,10 @@
+name: PaperChunkyBench
+version: "0.1.0"
+main: dev.bukkitrust.chunky.PaperChunkyBenchPlugin
+api-version: "26.3"
+description: Standalone Chunky-style spiral pre-generator and CPU/RAM profiler for Paper 26.3 (default radius=32 chunks).
+commands:
+  chunkybench:
+    description: Spiral-load chunks like Chunky across one or all dimensions and record CPU/RAM/speed JSON+CSV.
+    usage: /chunkybench <world|all> [radius=32] [concurrency=8] [label=paper]
+    permission: chunkybench.run
