@@ -165,7 +165,7 @@ public final class BukkitRustBridge {
         libTried = true;
         Path libPath = resolveLibPath();
         if (libPath == null) {
-            System.err.println("[BukkitRust] libbukkitrust.so not found; using pure Vanilla Java.");
+            System.err.println("[BukkitRust] Native library (" + nativeLibName() + ") not found; using pure Vanilla Java.");
             return;
         }
         try {
@@ -413,14 +413,22 @@ public final class BukkitRustBridge {
         throw new NoSuchFieldException(name + " on " + cls.getName());
     }
 
+    private static String nativeLibName() {
+        String os = System.getProperty("os.name", "").toLowerCase();
+        if (os.contains("win")) return "bukkitrust.dll";
+        if (os.contains("mac") || os.contains("darwin")) return "libbukkitrust.dylib";
+        return "libbukkitrust.so";
+    }
+
     private static Path resolveLibPath() {
         String prop = System.getProperty("bukkitrust.lib");
         if (prop != null && !prop.isBlank()) {
             Path p = Path.of(prop.trim());
             if (Files.isRegularFile(p)) return p;
         }
-        // 1. Prefer libbukkitrust.so directly next to server.jar (working directory)
-        Path nextToServer = Path.of("libbukkitrust.so");
+        String libName = nativeLibName();
+        // 1. Prefer native library directly next to server.jar (working directory)
+        Path nextToServer = Path.of(libName);
         if (Files.isRegularFile(nextToServer)) return nextToServer;
         // 2. Check next to bukkitrust-agent.jar
         try {
@@ -429,17 +437,17 @@ public final class BukkitRustBridge {
                 Path jarPath = Path.of(src.getLocation().toURI());
                 Path parent = jarPath.getParent();
                 if (parent != null) {
-                    Path besideAgent = parent.resolve("libbukkitrust.so");
+                    Path besideAgent = parent.resolve(libName);
                     if (Files.isRegularFile(besideAgent)) return besideAgent;
                 }
             }
         } catch (Throwable ignored) {}
-        // 3. Auto-extract embedded libbukkitrust.so from agent jar to ./libbukkitrust.so (next to server.jar)
+        // 3. Auto-extract embedded native library from agent jar to ./<libName> (next to server.jar)
         try {
             String arch = System.getProperty("os.arch", "").toLowerCase();
             String[] resNames = (arch.contains("aarch64") || arch.contains("arm64"))
-                    ? new String[]{"/libbukkitrust.so", "/native/aarch64/libbukkitrust.so"}
-                    : new String[]{"/libbukkitrust.so", "/native/x86_64/libbukkitrust.so"};
+                    ? new String[]{"/" + libName, "/native/aarch64/" + libName}
+                    : new String[]{"/" + libName, "/native/x86_64/" + libName};
             for (String res : resNames) {
                 try (var in = BukkitRustBridge.class.getResourceAsStream(res)) {
                     if (in != null) {
@@ -450,10 +458,10 @@ public final class BukkitRustBridge {
                 }
             }
         } catch (Throwable t) {
-            System.err.println("[BukkitRust] Failed to extract embedded libbukkitrust.so: " + t);
+            System.err.println("[BukkitRust] Failed to extract embedded " + libName + ": " + t);
         }
         // 4. Legacy fallback
-        Path legacy = Path.of("plugins/BukkitRust/libbukkitrust.so");
+        Path legacy = Path.of("plugins/BukkitRust/" + libName);
         if (Files.isRegularFile(legacy)) return legacy;
         return null;
     }
